@@ -1,0 +1,109 @@
+/* app/styles.module.css */
+
+/* Контейнер карточки */
+.card {
+    width: 300px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding-bottom: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Контейнер изображения для эффекта градиента */
+.card-image-container {
+    position: relative; 
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+
+/* Градиентный оверлей, чтобы контент накладывался, как на скриншоте */
+.card-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Градиент от белого снизу к прозрачному сверху */
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 60%);
+    z-index: 1; /* Градиент поверх изображения */
+}
+
+/* Содержимое карточки */
+.card-content {
+    padding: 0 20px;
+    margin-top: -80px; /* Сдвигаем контент вверх, накладывая его на градиент */
+    position: relative; 
+    z-index: 2; /* Контент выше градиента */
+}
+
+/* Имя пользователя */
+.user-name {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Иконка верификации (галочка) */
+.verified-icon {
+    color: #4CAF50;
+    font-size: 0.8em;
+    margin-left: 5px;
+}
+
+/* Заголовок/должность */
+.user-title {
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* Статистика */
+.card-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    color: #999;
+    font-size: 0.9em;
+}
+
+.stat-item i {
+    margin-right: 5px;
+}
+
+/* Кнопка "Follow" */
+.follow-button {
+    background-color: #f0f0f0;
+    color: #333;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Стили для нажатой/активной кнопки */
+.follow-button.followed {
+    background-color: #4CAF50;
+    color: #ffffff;
+}
+
+.follow-button:hover:not(.followed) {
+    background-color: #e0e0e0;
+}
